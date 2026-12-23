@@ -1,7 +1,14 @@
+function seleccionarPapelTrabajo(tipo, btn) {
+  document.querySelectorAll('#panel-papeles-trabajo .btn-tipo').forEach(b => b.classList.remove('activo'));
+  if (btn) btn.classList.add('activo');
+
+  document.getElementById('pt-sec-reso-copres').classList.toggle('oculto', tipo !== 'reso-copres');
+  document.getElementById('pt-sec-nota-elevacion-copres').classList.toggle('oculto', tipo !== 'nota-elevacion-copres');
+}
+
 function toggleFirmaPersonalizada() {
   const sel = document.getElementById('pt-firma-select').value;
-  const campoCustom = document.getElementById('pt-campo-firma-custom');
-  campoCustom.classList.toggle('oculto', sel !== 'OTRO');
+  document.getElementById('pt-campo-firma-custom').classList.toggle('oculto', sel !== 'OTRO');
   actualizarResolucionCopres();
 }
 
@@ -60,12 +67,46 @@ function actualizarResolucionCopres() {
   `;
 
   const contenedor = document.getElementById('pt-texto-resolucion');
-  if (contenedor) {
-    contenedor.innerHTML = htmlResolucion;
-  }
+  if (contenedor) contenedor.innerHTML = htmlResolucion;
 }
-async function copiarResolucionConFormato(btn) {
-  const contenedor = document.getElementById('pt-texto-resolucion');
+function toggleElevFirmaPersonalizada() {
+  const sel = document.getElementById('pt-elev-firma-select').value;
+  document.getElementById('pt-elev-campo-firma-custom').classList.toggle('oculto', sel !== 'OTRO');
+  actualizarNotaElevacionCopres();
+}
+
+function limpiarNotaElevacionCopres() {
+  document.getElementById('pt-elev-orden').value = '10';
+  document.getElementById('pt-elev-firma-select').value = 'Secretario de Administración';
+  document.getElementById('pt-elev-firma-custom').value = '';
+  document.getElementById('pt-elev-campo-firma-custom').classList.add('oculto');
+  actualizarNotaElevacionCopres();
+}
+
+function actualizarNotaElevacionCopres() {
+  const mes = document.getElementById('pt-elev-mes').value;
+  const anio = (document.getElementById('pt-elev-anio').value || '2026').trim();
+  const orden = (document.getElementById('pt-elev-orden').value || '10').trim();
+
+  const selFirma = document.getElementById('pt-elev-firma-select').value;
+  const firmaCustom = (document.getElementById('pt-elev-firma-custom').value || '').trim();
+  const firmante = selFirma === 'OTRO' ? (firmaCustom || 'Firmante Subrogante') : selFirma;
+
+  const estiloP = 'margin: 0 0 12pt 0; text-align: justify; line-height: 1.5; font-family: "Times New Roman", Times, serif; font-size: 12pt;';
+
+  const htmlNota = `
+    <p style="${estiloP}">Sr. Director de Administración Contable</p>
+    <p style="${estiloP} margin-bottom: 24pt;"><u>Su Despacho</u></p>
+    <p align="justify" style="${estiloP}">Por las presentes actuaciones se gestiona la rendición de los consumos de combustible del mes de ${mes} de ${anio}.</p>
+    <p align="justify" style="margin: 0; text-align: justify; line-height: 1.5; font-family: 'Times New Roman', Times, serif; font-size: 12pt;">En tal sentido, se vincula en orden ${orden} el Proyecto de Resolución respectivo para la suscripción del ${firmante}.</p>
+  `;
+
+  const contenedor = document.getElementById('pt-texto-elevacion');
+  if (contenedor) contenedor.innerHTML = htmlNota;
+}
+
+async function copiarElementoConFormato(idContenedor, btn) {
+  const contenedor = document.getElementById(idContenedor);
   if (!contenedor) return;
 
   const html = contenedor.innerHTML;
@@ -88,7 +129,7 @@ async function copiarResolucionConFormato(btn) {
   }
 
   const textoOriginal = btn.textContent;
-  btn.textContent = '¡Resolución copiada con formato!';
+  btn.textContent = '¡Copiado con formato!';
   btn.classList.add('copiado');
   setTimeout(() => {
     btn.textContent = textoOriginal;
@@ -98,4 +139,5 @@ async function copiarResolucionConFormato(btn) {
 
 document.addEventListener('DOMContentLoaded', () => {
   actualizarResolucionCopres();
+  actualizarNotaElevacionCopres();
 });
