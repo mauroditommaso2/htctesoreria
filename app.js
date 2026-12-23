@@ -417,6 +417,26 @@ function actualizarNotaRetenciones() {
   const quincena = document.getElementById('ret-quincena').value;
   const periodoSac = document.getElementById('ret-sac').value;
 
+  const rawMonto = parsearNumeroAR(document.getElementById('ret-importe').value);
+  const tieneDatos = !isNaN(rawMonto) && rawMonto > 0;
+
+  if (tipoRetencion === 'Solicitud COPRES') {
+    let mNum = 'XXXXX';
+    let mLetras = 'XXXXX';
+
+    if (tieneDatos) {
+      mNum = rawMonto.toLocaleString('es-AR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      mLetras = numeroALetras(rawMonto);
+    }
+
+    document.getElementById('nota-retenciones').value =
+`Sr Director de Administración:\n\n\t\t\tPor medio de la presente solicito la registración de los consumos de copres del mes de ${mes} ${anio} por un importe de PESOS ${mLetras}.- ( $ ${mNum}-)-`;
+    return;
+  }
+
   const esQuincenal = (tipoRetencion === 'Ganancias' || tipoRetencion === 'SUSS');
   const esSac = (tipoRetencion === 'sobre SAC');
 
@@ -432,9 +452,6 @@ function actualizarNotaRetenciones() {
   } else {
     textoPeriodo = `del mes de ${mes} ${anio}`;
   }
-
-  const rawMonto = parsearNumeroAR(document.getElementById('ret-importe').value);
-  const tieneDatos = !isNaN(rawMonto) && rawMonto > 0;
 
   let mNum = 'XXXXX';
   let mLetras = 'XXXXX';
@@ -452,5 +469,6 @@ function actualizarNotaRetenciones() {
 `Sr. Director de Administración:
 \t\t\tPor medio de la presente solicito la liquidación de las retenciones ${conectorConcepto} ${textoPeriodo} por un importe de PESOS ${mLetras}. ($ ${mNum}.-).`;
 }
+
 
 actualizarNotaRetenciones();
