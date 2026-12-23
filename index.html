@@ -437,92 +437,162 @@
 
   <!-- SOLAPA 5: PAPELES DE TRABAJO -->
   <div id="panel-papeles-trabajo" class="tab-panel">
-    <h2>Papeles de Trabajo - Resoluciones</h2>
-
-    <div class="bloque-item">
-      <div class="item-header">
-        <span class="item-titulo">1. Datos Mensuales (Rendición COPRES)</span>
-      </div>
-      <div class="fila-inputs">
-        <div class="campo">
-          <label>N° Expediente (sin año ni siglas):</label>
-          <input type="text" id="pt-exp-num" placeholder="Ej: 40976661" oninput="actualizarResolucionCopres()">
-        </div>
-        <div class="campo">
-          <label>Mes de consumo:</label>
-          <select id="pt-mes" onchange="actualizarResolucionCopres()">
-            <option value="Enero">Enero</option>
-            <option value="Febrero">Febrero</option>
-            <option value="Marzo">Marzo</option>
-            <option value="Abril">Abril</option>
-            <option value="Mayo">Mayo</option>
-            <option value="Junio">Junio</option>
-            <option value="Julio">Julio</option>
-            <option value="Agosto">Agosto</option>
-            <option value="Septiembre">Septiembre</option>
-            <option value="Octubre" selected>Octubre</option>
-            <option value="Noviembre">Noviembre</option>
-            <option value="Diciembre">Diciembre</option>
-          </select>
-        </div>
-        <div class="campo">
-          <label>Importe Rendición ($):</label>
-          <input type="text" id="pt-importe" placeholder="Ej: 274.900,00" oninput="enmascararInput(this, true); actualizarResolucionCopres();">
-        </div>
-      </div>
-
-      <div class="fila-inputs" style="margin-top: 10px;">
-        <div class="campo" style="max-width: 160px;">
-          <label>Orden Visa Copres:</label>
-          <input type="text" id="pt-orden-copres" value="4" oninput="actualizarResolucionCopres()">
-        </div>
-        <div class="campo" style="max-width: 160px;">
-          <label>Orden Mov. Bancarios:</label>
-          <input type="text" id="pt-orden-banco" value="5" oninput="actualizarResolucionCopres()">
-        </div>
-        <div class="campo">
-          <label>Autoridad que firma:</label>
-          <select id="pt-firma-select" onchange="toggleFirmaPersonalizada()">
-            <option value="EL SECRETARIO DE ADMINISTRACIÓN" selected>EL SECRETARIO DE ADMINISTRACIÓN</option>
-            <option value="OTRO">Otro / Subrogante (Escribir cargo...)</option>
-          </select>
-        </div>
-        <div class="campo oculto" id="pt-campo-firma-custom">
-          <label>Cargo del firmante (en MAYÚSCULAS):</label>
-          <input type="text" id="pt-firma-custom" placeholder="Ej: EL DIRECTOR DE ADMINISTRACIÓN CONTABLE" oninput="actualizarResolucionCopres()">
-        </div>
-      </div>
-    </div>
-
-    <div class="bloque-item" style="background: #f8fafc;">
-      <div class="item-header">
-        <span class="item-titulo">2. Parámetros Anuales (Se cambian 1 vez al año)</span>
-      </div>
-      <div class="fila-inputs">
-        <div class="campo">
-          <label>Año / Ejercicio:</label>
-          <input type="text" id="pt-anio" value="2026" maxlength="4" oninput="actualizarResolucionCopres()">
-        </div>
-        <div class="campo">
-          <label>N° Reso Fondo Permanente:</label>
-          <input type="text" id="pt-reso-fp" value="6" oninput="actualizarResolucionCopres()">
-        </div>
-        <div class="campo">
-          <label>N° Reso Fondo Combustible:</label>
-          <input type="text" id="pt-reso-comb" value="9" oninput="actualizarResolucionCopres()">
-        </div>
-      </div>
-    </div>
+    <h2>Papeles de Trabajo</h2>
 
     <div class="grupo">
-      <label>Proyecto de Resolución generado (con formato listo para Word / GDEBA):</label>
-      <div id="pt-texto-resolucion" contenteditable="true" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 28px 34px; min-height: 400px; font-family: Calibri, sans-serif; font-size: 11pt; line-height: 1.5; color: #000000;"></div>
-      <div class="acciones-finales">
-        <button type="button" class="btn-copiar" id="btnCopiarReso" onclick="copiarResolucionConFormato(this)">Copiar Resolución con Formato</button>
-        <button type="button" class="btn-limpiar" onclick="limpiarResolucionCopres()">Limpiar</button>
+      <label>Seleccionar documento a generar:</label>
+      <div class="selector-tipo" style="flex-wrap: wrap;">
+        <button type="button" class="btn-tipo activo" onclick="seleccionarPapelTrabajo('reso-copres', this)">Resolución Rendición COPRES</button>
+        <button type="button" class="btn-tipo" onclick="seleccionarPapelTrabajo('nota-elevacion-copres', this)">Nota Elevación Proyecto COPRES</button>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 1: RESOLUCIÓN COPRES -->
+    <div id="pt-sec-reso-copres">
+      <div class="bloque-item">
+        <div class="item-header">
+          <span class="item-titulo">1. Datos Mensuales (Rendición COPRES)</span>
+        </div>
+        <div class="fila-inputs">
+          <div class="campo">
+            <label>N° Expediente (sin año ni siglas):</label>
+            <input type="text" id="pt-exp-num" placeholder="Ej: 40976661" oninput="actualizarResolucionCopres()">
+          </div>
+          <div class="campo">
+            <label>Mes de consumo:</label>
+            <select id="pt-mes" onchange="actualizarResolucionCopres()">
+              <option value="Enero">Enero</option>
+              <option value="Febrero">Febrero</option>
+              <option value="Marzo">Marzo</option>
+              <option value="Abril">Abril</option>
+              <option value="Mayo">Mayo</option>
+              <option value="Junio">Junio</option>
+              <option value="Julio">Julio</option>
+              <option value="Agosto">Agosto</option>
+              <option value="Septiembre">Septiembre</option>
+              <option value="Octubre" selected>Octubre</option>
+              <option value="Noviembre">Noviembre</option>
+              <option value="Diciembre">Diciembre</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label>Importe Rendición ($):</label>
+            <input type="text" id="pt-importe" placeholder="Ej: 274.900,00" oninput="enmascararInput(this, true); actualizarResolucionCopres();">
+          </div>
+        </div>
+
+        <div class="fila-inputs" style="margin-top: 10px;">
+          <div class="campo" style="max-width: 160px;">
+            <label>Orden Visa Copres:</label>
+            <input type="text" id="pt-orden-copres" value="4" oninput="actualizarResolucionCopres()">
+          </div>
+          <div class="campo" style="max-width: 160px;">
+            <label>Orden Mov. Bancarios:</label>
+            <input type="text" id="pt-orden-banco" value="5" oninput="actualizarResolucionCopres()">
+          </div>
+          <div class="campo">
+            <label>Autoridad que firma:</label>
+            <select id="pt-firma-select" onchange="toggleFirmaPersonalizada()">
+              <option value="EL SECRETARIO DE ADMINISTRACIÓN" selected>EL SECRETARIO DE ADMINISTRACIÓN</option>
+              <option value="OTRO">Otro / Subrogante (Escribir cargo...)</option>
+            </select>
+          </div>
+          <div class="campo oculto" id="pt-campo-firma-custom">
+            <label>Cargo del firmante (en MAYÚSCULAS):</label>
+            <input type="text" id="pt-firma-custom" placeholder="Ej: EL DIRECTOR DE ADMINISTRACIÓN CONTABLE" oninput="actualizarResolucionCopres()">
+          </div>
+        </div>
+      </div>
+
+      <div class="bloque-item" style="background: #f8fafc;">
+        <div class="item-header">
+          <span class="item-titulo">2. Parámetros Anuales</span>
+        </div>
+        <div class="fila-inputs">
+          <div class="campo">
+            <label>Año / Ejercicio:</label>
+            <input type="text" id="pt-anio" value="2026" maxlength="4" oninput="actualizarResolucionCopres()">
+          </div>
+          <div class="campo">
+            <label>N° Reso Fondo Permanente:</label>
+            <input type="text" id="pt-reso-fp" value="6" oninput="actualizarResolucionCopres()">
+          </div>
+          <div class="campo">
+            <label>N° Reso Fondo Combustible:</label>
+            <input type="text" id="pt-reso-comb" value="9" oninput="actualizarResolucionCopres()">
+          </div>
+        </div>
+      </div>
+
+      <div class="grupo">
+        <label>Proyecto de Resolución generado (Calibri - listo para Word / GDEBA):</label>
+        <div id="pt-texto-resolucion" contenteditable="true" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 28px 34px; min-height: 400px; font-family: Calibri, sans-serif; font-size: 11pt; line-height: 1.5; color: #000000;"></div>
+        <div class="acciones-finales">
+          <button type="button" class="btn-copiar" id="btnCopiarReso" onclick="copiarElementoConFormato('pt-texto-resolucion', this)">Copiar Resolución con Formato</button>
+          <button type="button" class="btn-limpiar" onclick="limpiarResolucionCopres()">Limpiar</button>
+        </div>
+      </div>
+    </div>
+    <!-- SECCIÓN 2: NOTA ELEVACIÓN PROYECTO COPRES -->
+    <div id="pt-sec-nota-elevacion-copres" class="oculto">
+      <div class="bloque-item">
+        <div class="item-header">
+          <span class="item-titulo">Datos de la Nota de Elevación</span>
+        </div>
+        <div class="fila-inputs">
+          <div class="campo">
+            <label>Mes de consumo:</label>
+            <select id="pt-elev-mes" onchange="actualizarNotaElevacionCopres()">
+              <option value="Enero">Enero</option>
+              <option value="Febrero">Febrero</option>
+              <option value="Marzo">Marzo</option>
+              <option value="Abril">Abril</option>
+              <option value="Mayo">Mayo</option>
+              <option value="Junio">Junio</option>
+              <option value="Julio">Julio</option>
+              <option value="Agosto">Agosto</option>
+              <option value="Septiembre">Septiembre</option>
+              <option value="Octubre">Octubre</option>
+              <option value="Noviembre" selected>Noviembre</option>
+              <option value="Diciembre">Diciembre</option>
+            </select>
+          </div>
+          <div class="campo" style="max-width: 110px;">
+            <label>Año:</label>
+            <input type="text" id="pt-elev-anio" value="2026" maxlength="4" oninput="actualizarNotaElevacionCopres()">
+          </div>
+          <div class="campo" style="max-width: 150px;">
+            <label>Orden del Proyecto:</label>
+            <input type="text" id="pt-elev-orden" value="10" oninput="actualizarNotaElevacionCopres()">
+          </div>
+        </div>
+
+        <div class="fila-inputs" style="margin-top: 10px;">
+          <div class="campo">
+            <label>Autoridad que suscribe:</label>
+            <select id="pt-elev-firma-select" onchange="toggleElevFirmaPersonalizada()">
+              <option value="Secretario de Administración" selected>Secretario de Administración</option>
+              <option value="OTRO">Otro / Subrogante (Escribir cargo...)</option>
+            </select>
+          </div>
+          <div class="campo oculto" id="pt-elev-campo-firma-custom">
+            <label>Cargo del firmante (Ej: Director de Administración Contable):</label>
+            <input type="text" id="pt-elev-firma-custom" placeholder="Ej: Director de Administración Contable" oninput="actualizarNotaElevacionCopres()">
+          </div>
+        </div>
+      </div>
+
+      <div class="grupo">
+        <label>Nota generada (con formato listo para Word / GDEBA):</label>
+        <div id="pt-texto-elevacion" contenteditable="true" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 28px 34px; min-height: 240px; font-family: 'Times New Roman', Times, serif; font-size: 12pt; line-height: 1.5; color: #000000;"></div>
+        <div class="acciones-finales">
+          <button type="button" class="btn-copiar" id="btnCopiarElevacion" onclick="copiarElementoConFormato('pt-texto-elevacion', this)">Copiar Nota con Formato</button>
+          <button type="button" class="btn-limpiar" onclick="limpiarNotaElevacionCopres()">Limpiar</button>
+        </div>
       </div>
     </div>
   </div>
+
 
 
 <script src="app.js"></script>
