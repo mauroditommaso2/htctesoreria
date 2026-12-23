@@ -26,6 +26,7 @@
     <button type="button" class="tab-btn" onclick="cambiarSolapa('notas-banco', this)">Notas Banco</button>
     <button type="button" class="tab-btn" onclick="cambiarSolapa('retenciones', this)">Notas Retenciones</button>
     <button type="button" class="tab-btn" onclick="cambiarSolapa('calculo-retenciones', this)">Cálculo de Retenciones</button>
+    <button type="button" class="tab-btn" onclick="cambiarSolapa('papeles-trabajo', this)">Papeles de Trabajo</button>
   </div>
 
   <!-- SOLAPA 1: CERTIFICACIONES -->
@@ -434,7 +435,99 @@
 </div>
 </div>
 
+  <!-- SOLAPA 5: PAPELES DE TRABAJO -->
+  <div id="panel-papeles-trabajo" class="tab-panel">
+    <h2>Papeles de Trabajo - Resoluciones</h2>
+
+    <div class="bloque-item">
+      <div class="item-header">
+        <span class="item-titulo">1. Datos Mensuales (Rendición COPRES)</span>
+      </div>
+      <div class="fila-inputs">
+        <div class="campo">
+          <label>N° Expediente (sin año ni siglas):</label>
+          <input type="text" id="pt-exp-num" placeholder="Ej: 40976661" oninput="actualizarResolucionCopres()">
+        </div>
+        <div class="campo">
+          <label>Mes de consumo:</label>
+          <select id="pt-mes" onchange="actualizarResolucionCopres()">
+            <option value="Enero">Enero</option>
+            <option value="Febrero">Febrero</option>
+            <option value="Marzo">Marzo</option>
+            <option value="Abril">Abril</option>
+            <option value="Mayo">Mayo</option>
+            <option value="Junio">Junio</option>
+            <option value="Julio">Julio</option>
+            <option value="Agosto">Agosto</option>
+            <option value="Septiembre">Septiembre</option>
+            <option value="Octubre" selected>Octubre</option>
+            <option value="Noviembre">Noviembre</option>
+            <option value="Diciembre">Diciembre</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label>Importe Rendición ($):</label>
+          <input type="text" id="pt-importe" placeholder="Ej: 274.900,00" oninput="enmascararInput(this, true); actualizarResolucionCopres();">
+        </div>
+      </div>
+
+      <div class="fila-inputs" style="margin-top: 10px;">
+        <div class="campo" style="max-width: 160px;">
+          <label>Orden Visa Copres:</label>
+          <input type="text" id="pt-orden-copres" value="4" oninput="actualizarResolucionCopres()">
+        </div>
+        <div class="campo" style="max-width: 160px;">
+          <label>Orden Mov. Bancarios:</label>
+          <input type="text" id="pt-orden-banco" value="5" oninput="actualizarResolucionCopres()">
+        </div>
+        <div class="campo">
+          <label>Autoridad que firma:</label>
+          <select id="pt-firma-select" onchange="toggleFirmaPersonalizada()">
+            <option value="EL SECRETARIO DE ADMINISTRACIÓN" selected>EL SECRETARIO DE ADMINISTRACIÓN</option>
+            <option value="OTRO">Otro / Subrogante (Escribir cargo...)</option>
+          </select>
+        </div>
+        <div class="campo oculto" id="pt-campo-firma-custom">
+          <label>Cargo del firmante (en MAYÚSCULAS):</label>
+          <input type="text" id="pt-firma-custom" placeholder="Ej: EL DIRECTOR DE ADMINISTRACIÓN CONTABLE" oninput="actualizarResolucionCopres()">
+        </div>
+      </div>
+    </div>
+
+    <div class="bloque-item" style="background: #f8fafc;">
+      <div class="item-header">
+        <span class="item-titulo">2. Parámetros Anuales (Se cambian 1 vez al año)</span>
+      </div>
+      <div class="fila-inputs">
+        <div class="campo">
+          <label>Año / Ejercicio:</label>
+          <input type="text" id="pt-anio" value="2026" maxlength="4" oninput="actualizarResolucionCopres()">
+        </div>
+        <div class="campo">
+          <label>N° Reso Fondo Permanente:</label>
+          <input type="text" id="pt-reso-fp" value="6" oninput="actualizarResolucionCopres()">
+        </div>
+        <div class="campo">
+          <label>N° Reso Fondo Combustible:</label>
+          <input type="text" id="pt-reso-comb" value="9" oninput="actualizarResolucionCopres()">
+        </div>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <label for="pt-texto-resolucion">Proyecto de Resolución generado:</label>
+      <textarea id="pt-texto-resolucion" class="textarea-wrap" style="min-height: 360px;" readonly></textarea>
+      <div class="acciones-finales">
+        <button type="button" class="btn-copiar" id="btnCopiarReso" onclick="copiarTexto('pt-texto-resolucion', this)">Copiar Resolución</button>
+        <button type="button" class="btn-limpiar" onclick="limpiarResolucionCopres()">Limpiar</button>
+      </div>
+    </div>
+  </div>
+
+
 <script src="app.js"></script>
 <script src="retenciones.js"></script>
+<script src="papeles.js"></script>
 </body>
+
 </html>
